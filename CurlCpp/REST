@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Check arguments
+if [ "$#" -ne 2 ]; then
+    echo "Usage: ./REST <source filename> <executable name>"
+    exit 1
+fi
+
+SOURCE="$1"
+OUTPUT="$2"
+
+# Compile with g++ using C++17, including tabulate, and linking curl + jsoncpp
+g++ "$SOURCE" CurlGlobal.cpp -lcurl -ljsoncpp -I./include -std=c++17 -o "$OUTPUT"
+
+# Check if compilation succeeded
+if [ $? -eq 0 ]; then
+    echo "Compilation successful: ./$OUTPUT"
+else
+    echo "Compilation failed."
+fi
+
